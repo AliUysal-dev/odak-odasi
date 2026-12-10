@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OdakOdası — Minimalist Derin Çalışma ve Pomodoro Masası</title>
+    <meta
+      name="description"
+      content="Taktil dairesel Pomodoro zamanlayıcı, çevrimdışı Web Audio ortam sesi mikseri, görev kuyruğu ve LocalStorage tabanlı 7 günlük odak analizi."
+    />
+    <meta property="og:title" content="OdakOdası — Minimalist Derin Çalışma Masası" />
+    <meta
+      property="og:description"
+      content="Dikkat dağıtmayan derin çalışma enstrümanı: hassas zamanlayıcı, prosedürel ortam sesi mikseri ve günlük odak takibi."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#F4F1EA" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      try {
+        const raw = localStorage.getItem('odak_odasi_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed?.settings?.theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        }
+      } catch (_) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
