@@ -2,7 +2,8 @@
 
 **OdakOdası**, Dieter Rams / Braun masaüstü enstrüman estetiğinden esinlenerek geliştirilmiş; taktil 60 çentikli dairesel zamanlayıcı, çevrimdışı **Web Audio API** ortam sesi mikseri, görev kuyruğu ve `LocalStorage` tabanlı 7 günlük odak analizi sunan modern bir React web uygulamasıdır.
 
-> **Eğitim Programı:** TNCGROUP — Web Geliştirme; Yapay Zeka Proje Yönergesi Final Projesi  
+> **Eğitim Programı:** Software Persona — Web Geliştirme; Yapay Zeka Proje Yönergesi  
+> **Eğitmen:** Onur Yalçın  
 > **Canlı Demo (Vercel):** [https://odak-odasi.vercel.app](https://odak-odasi.vercel.app)  
 > **GitHub Deposu:** [https://github.com/AliUysal-dev/odak-odasi](https://github.com/AliUysal-dev/odak-odasi)
 
