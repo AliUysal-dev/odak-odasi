@@ -24,11 +24,11 @@
 ## Temel Özellikler
 
 * **60 Çentikli Hassas Pomodoro Kadranı:** `Derin Odak` (25 dk), `Kısa Mola` (5 dk) ve `Uzun Mola` (15 dk) modları; `tabular-nums` monospaced geri sayım, tarayıcı sekmesinde canlı süre göstergesi ve tamamlanan oturumlarda otomatik mola geçişi.
-* **Çevrimdışı Web Audio API Ortam Sesi Mikseri:** Harici ses dosyası indirmeden tarayıcıda gerçek zamanlı sentezlenen 3 akustik katman (**Hafif Yağmur**, **Kahverengi Ses 1/f²**, **Sıcak Oda Tonu**), bağımsız ses seviyesi kaydırıcıları, canlı 16 çubuklu akustik seviye göstergesi ve oturum bitiş zili.
-* **Görev Kuyruğu & Kadran Sabitleme:** Etiketli (`Tasarım`, `Kodlama`, `Yazı`, `Okuma`, `Planlama`) ve tahmini Pomodoro hedefli görev ekleme, aktif görevi kadrana sabitleme, filtreleme (`Tümü / Aktif / Biten`) ve otomatik oturum sayacı artışı.
-* **7 Günlük Odak Analizi & CSV Dışa Aktarım:** Günlük dakika, hedef yüzdesi, ardışık gün serisi, etkileşimli 7 günlük sütun grafiği, son oturum kayıtları ve tek tıkla UTF-8 BOM **CSV dışa aktarım**.
-* **Zen Modu, Gece Masası & Klavye Kısayolları:** `Space` (Başlat/Duraklat), `R` (Sıfırla), `1 / 2 / 3` (Mod), `M` (Sesi Kıs), `D` (Açık/Koyu Masa).
-* **Tam Yerel Kayıt (`LocalStorage`):** Tüm görevler, oturum kayıtları, ayarlar, tema tercihi ve mikser seviyeleri `odak_odasi_v1` anahtarıyla tarayıcıda kalıcı olarak saklanır.
+* **Çevrimdışı Arka Plan Sesleri (Web Audio API):** Harici ses dosyası indirmeden tarayıcıda gerçek zamanlı sentezlenen 3 sakin ses katmanı (**Yağmur**, **Derin Uğultu**, **Sıcak Oda**), bağımsız ses düzeyi kaydırıcıları, canlı ses seviye göstergesi ve oturum bitiş zili.
+* **Yapılacaklar & Görev Sabitleme:** Etiketli (`İş`, `Çalışma`, `Okuma`, `Yazı`, `Günlük`) ve oturum hedefli görev ekleme, aktif görevi kadrana sabitleme, filtreleme (`Tümü / Aktif / Biten`) ve otomatik oturum sayacı artışı.
+* **Haftalık Odak Özeti & CSV Dışa Aktarım:** Günlük dakika, hedef yüzdesi, ardışık gün serisi, etkileşimli 7 günlük sütun grafiği, son çalışma kayıtları ve tek tıkla UTF-8 BOM **CSV dışa aktarım**.
+* **Zen Modu, Gece Masası & Klavye Kısayolları:** `Space` (Başlat/Duraklat), `R` (Sıfırla), `1 / 2 / 3` (Mod), `M` (Sesi Kıs), `D` (Açık/Koyu Masa) ve klavye ile ilk odak durağında `"İçeriğe atla"` bağlantısı.
+* **Tam Yerel Kayıt (`LocalStorage`):** Tüm görevler, oturum kayıtları, ayarlar, tema tercihi ve ses düzeyleri `odak_odasi_v2` anahtarıyla yalnızca tarayıcınızda kalıcı olarak saklanır.
 
 ---
 
@@ -39,7 +39,7 @@
 * **Lucide React** (ikon seti)
 * **Web Audio API** (prosedürel pembe/kahverengi gürültü ve oda tonu sentezi + canlı `AnalyserNode` görselleştirici)
 * **LocalStorage API** (istemci tarafı kalıcı veri saklama + CSV dışa aktarım)
-* **Google Fonts:** `Plus Jakarta Sans` & `IBM Plex Mono`
+* **Fontlar (Self-Hosted WOFF2):** `@fontsource-variable/plus-jakarta-sans` & `@fontsource/ibm-plex-mono` (harici font gecikmesi olmadan hızlı LCP)
 
 ---
 
@@ -75,13 +75,13 @@ Bu proje **Antigravity** ortamında yapay zeka destekli planlama, bileşen üret
 | **2. Tasarım Dili & Tutarlılık** | [`Leonxlnx/taste-skill`](https://github.com/Leonxlnx/taste-skill) | Jenerik mor/neon şablonlar yerine sıcak kâğıt + Braun vermilyon + çam yeşili paleti, eşit kenar boşlukları ve sade mikro-etkileşimler uygulandı. |
 | **3. Hareketli React Bileşenleri** | [`DavidHDev/react-bits`](https://github.com/DavidHDev/react-bits) | `CountUp` (yumuşak odak/seri sayacı) ve `SpotlightCard` (sakin ışık takipli enstrüman yüzeyi) bileşenleri `prefers-reduced-motion` uyumlu şekilde uyarlandı. |
 | **4. İnce Görsel Cila (Polish)** | [`pbakaus/impeccable`](https://github.com/pbakaus/impeccable) | *Operate* modu hassasiyetiyle ilk ekran görüntülerinde yakalanan mobil buton satır kırılması, 3 sütunlu mikser başlık taşması ve `1440×900` ekran sığımı düzeltildi. |
-| **5. Canlı Tarayıcı QA & Jüri** | [`juliobsz/skills` (`/awwwards`, `/jury`)](https://github.com/juliobsz/skills) | Production derlemesi (`vite preview`) üzerinde Playwright ile geri sayım, `LocalStorage` kalıcılığı, `1440px` & `390px` taşma, erişilebilirlik (`0` isimsiz buton) ve konsol hatası (`0`) doğrulandı. |
+| **5. Canlı Tarayıcı QA & Jüri** | [`juliobsz/skills` (`/awwwards`, `/jury`)](https://github.com/juliobsz/skills) | Canlı Vercel URL'si üzerinde `audit.mjs` + `shoot.mjs` + bağımsız kör eleştirmen ile iki turlu denetim yapıldı: `2 FAIL, 16 WARN` → **`0 FAIL, 0 WARN`**, `axe` erişilebilirlik ihlali **`0`**, yavaş mobil LCP `3196 ms` → **`1508 ms`**, ağırlıklı eleştirmen puanı `6.44` → **`7.16`**. |
 
 ---
 
 ## Veri Modeli (`LocalStorage`)
 
-Veriler tarayıcıda `odak_odasi_v1` anahtarı altında 4 ana bölümde tutulur:
+Veriler tarayıcıda `odak_odasi_v2` anahtarı altında 4 ana bölümde tutulur:
 * `settings`: Odak/mola süreleri, günlük hedef dakika, bitiş zili ve `light/dark` tema tercihi
 * `tasks` & `activeTaskId`: Görev listesi, etiketler, tahmini/tamamlanan Pomodoro sayıları ve kadrana sabitlenen aktif görev
 * `sessions`: Tarih, saat, süre ve görev bazlı tamamlanan odak kayıtları (7 günlük grafik ve CSV kaynağı)
