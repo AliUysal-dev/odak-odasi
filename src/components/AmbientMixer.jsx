@@ -122,8 +122,8 @@ export default function AmbientMixer({ ambient, muted, onToggleChannel, onVolume
                   aria-checked={state.enabled}
                   aria-label={`${ch.label} sesini aç veya kapat`}
                   onClick={() => onToggleChannel(ch.id)}
-                  className={`btn-tactile relative h-6 w-11 shrink-0 rounded-full transition-all cursor-pointer ${
-                    state.enabled ? 'bg-[var(--signal)]' : 'bg-[var(--well)] hover:bg-[var(--well-hover)]'
+                  className={`tab-tactile relative h-6 w-11 shrink-0 rounded-full cursor-pointer ${
+                    state.enabled ? 'bg-[var(--signal)] hover:bg-[var(--signal-hover)]' : 'bg-[var(--well)] hover:bg-[var(--well-hover)]'
                   }`}
                 >
                   <span
