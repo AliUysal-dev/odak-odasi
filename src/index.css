@@ -4,32 +4,34 @@
   --ground: #F4F1EA;
   --surface: #FFFFFF;
   --well: #EAE5DC;
+  --well-hover: #E0D9CD;
   --ink: #161614;
-  --muted: #66645E;
+  --muted: #5C5A54;
   --line: #DDD8CE;
-  --signal: #D94E28;
-  --signal-hover: #BF401E;
-  --signal-soft: rgba(217, 78, 40, 0.10);
-  --calm: #2A5C48;
-  --calm-hover: #214A39;
-  --calm-soft: rgba(42, 92, 72, 0.11);
-  --spotlight: rgba(217, 78, 40, 0.055);
+  --signal: #B83C1A;
+  --signal-hover: #9C3113;
+  --signal-soft: rgba(184, 60, 26, 0.09);
+  --calm: #23523F;
+  --calm-hover: #1A4031;
+  --calm-soft: rgba(35, 82, 63, 0.10);
+  --spotlight: rgba(184, 60, 26, 0.055);
 }
 
 html.dark {
   --ground: #141413;
   --surface: #1C1D1B;
-  --well: #252623;
+  --well: #262824;
+  --well-hover: #323530;
   --ink: #F2EFE9;
-  --muted: #9A978E;
-  --line: #2F312D;
-  --signal: #E86540;
-  --signal-hover: #F27552;
-  --signal-soft: rgba(232, 101, 64, 0.15);
-  --calm: #498C70;
-  --calm-hover: #5AA082;
-  --calm-soft: rgba(73, 140, 112, 0.16);
-  --spotlight: rgba(232, 101, 64, 0.08);
+  --muted: #A3A097;
+  --line: #30322E;
+  --signal: #EE6C45;
+  --signal-hover: #F57F5C;
+  --signal-soft: rgba(238, 108, 69, 0.16);
+  --calm: #529B7D;
+  --calm-hover: #64B091;
+  --calm-soft: rgba(82, 155, 125, 0.18);
+  --spotlight: rgba(238, 108, 69, 0.08);
 }
 
 * {
@@ -41,9 +43,9 @@ html, body {
   padding: 0;
   background-color: var(--ground);
   color: var(--ink);
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 220ms ease, color 220ms ease;
+  transition: background-color 200ms ease, color 200ms ease;
 }
 
 .font-mono-num {
@@ -51,39 +53,100 @@ html, body {
   font-variant-numeric: tabular-nums;
 }
 
+/* Skip-to-content link (first keyboard stop) */
+.skip-link {
+  position: fixed;
+  top: -60px;
+  left: 16px;
+  z-index: 60;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 160ms ease;
+}
+.skip-link:focus {
+  top: 14px;
+}
+
+/* Tactile hardware button motion (real transform + elevation + surface shift) */
+.btn-tactile {
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    color 150ms ease;
+}
+.btn-tactile:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  background-color: var(--well);
+  border-color: var(--ink);
+  box-shadow: 0 3px 10px rgba(22, 22, 20, 0.08);
+}
+.btn-tactile:active:not(:disabled) {
+  transform: translateY(0.5px);
+  box-shadow: none;
+}
+
+.btn-primary {
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(184, 60, 26, 0.28);
+}
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0.5px);
+  box-shadow: 0 2px 6px rgba(184, 60, 26, 0.2);
+}
+
+.tab-tactile {
+  transition: transform 140ms ease, background-color 150ms ease, box-shadow 150ms ease, color 150ms ease;
+}
+.tab-tactile:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(22, 22, 20, 0.07);
+}
+.tab-tactile:active {
+  transform: translateY(0.5px);
+}
+
 /* Tactile Braun-style range slider */
 input[type='range'].tactile-slider {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 5px;
+  height: 6px;
   border-radius: 999px;
   background: var(--well);
   outline: none;
   cursor: pointer;
 }
-
 input[type='range'].tactile-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   background: var(--ink);
   border: 2.5px solid var(--surface);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
   transition: transform 140ms ease, background-color 140ms ease;
 }
-
 input[type='range'].tactile-slider:hover::-webkit-slider-thumb {
-  transform: scale(1.12);
+  transform: scale(1.14);
 }
-
 input[type='range'].tactile-slider.active-slider::-webkit-slider-thumb {
   background: var(--signal);
 }
 
 /* Accessible keyboard focus ring */
+a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible {
@@ -91,24 +154,26 @@ select:focus-visible {
   outline-offset: 2px;
 }
 
-/* Subtle entrance (single run, zero scroll bloat) */
-@keyframes deskEnter {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Subtle idle hardware status pulse */
+@keyframes statusBreathe {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.42; transform: scale(0.84); }
+}
+.status-breathe {
+  animation: statusBreathe 2.6s ease-in-out infinite;
 }
 
+@keyframes deskEnter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 .desk-enter {
-  animation: deskEnter 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: deskEnter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .desk-enter,
+  .status-breathe,
   *,
   *::before,
   *::after {

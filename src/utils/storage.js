@@ -1,6 +1,6 @@
-export const STORAGE_KEY = 'odak_odasi_v1';
+export const STORAGE_KEY = 'odak_odasi_v2';
 
-export const TAG_OPTIONS = ['Tasarım', 'Kodlama', 'Yazı', 'Okuma', 'Planlama'];
+export const TAG_OPTIONS = ['İş', 'Çalışma', 'Okuma', 'Yazı', 'Günlük'];
 
 export function formatDateISO(date = new Date()) {
   const y = date.getFullYear();
@@ -39,8 +39,8 @@ export function createInitialState() {
     tasks: [
       {
         id: 'task-1',
-        title: 'Bileşen tipografisi ve kontrast kontrolü',
-        tag: 'Tasarım',
+        title: 'Haftalık sunum taslağını tamamla',
+        tag: 'İş',
         estimatedPomodoros: 3,
         completedPomodoros: 1,
         done: false,
@@ -48,8 +48,8 @@ export function createInitialState() {
       },
       {
         id: 'task-2',
-        title: 'LocalStorage veri şeması ve CSV dışa aktarım',
-        tag: 'Kodlama',
+        title: '20 sayfa kitap oku',
+        tag: 'Okuma',
         estimatedPomodoros: 2,
         completedPomodoros: 0,
         done: false,
@@ -57,22 +57,22 @@ export function createInitialState() {
       },
       {
         id: 'task-3',
-        title: 'README dokümantasyonu ve canlı yayın kontrolü',
-        tag: 'Yazı',
-        estimatedPomodoros: 2,
+        title: 'Bekleyen e-postaları yanıtla',
+        tag: 'Günlük',
+        estimatedPomodoros: 1,
         completedPomodoros: 0,
         done: false,
         createdAt: new Date().toISOString(),
       },
     ],
     sessions: [
-      { id: 's-1', date: days[0].iso, completedAt: '10:30', durationMinutes: 50, mode: 'focus', taskTitle: 'Araştırma notları' },
-      { id: 's-2', date: days[1].iso, completedAt: '14:15', durationMinutes: 75, mode: 'focus', taskTitle: 'Tasarım sistemi tokenları' },
-      { id: 's-3', date: days[2].iso, completedAt: '11:00', durationMinutes: 50, mode: 'focus', taskTitle: 'Ekran wireframe taslağı' },
-      { id: 's-4', date: days[3].iso, completedAt: '16:40', durationMinutes: 100, mode: 'focus', taskTitle: 'React bileşen geliştirme' },
-      { id: 's-5', date: days[4].iso, completedAt: '13:20', durationMinutes: 75, mode: 'focus', taskTitle: 'Web Audio ses mikseri' },
-      { id: 's-6', date: days[5].iso, completedAt: '15:10', durationMinutes: 50, mode: 'focus', taskTitle: 'Erişilebilirlik testleri' },
-      { id: 's-7', date: days[6].iso, completedAt: '09:45', durationMinutes: 25, mode: 'focus', taskTitle: 'Bileşen tipografisi ve kontrast kontrolü' },
+      { id: 's-1', date: days[0].iso, completedAt: '10:30', durationMinutes: 50, mode: 'focus', taskTitle: 'İngilizce çalışma' },
+      { id: 's-2', date: days[1].iso, completedAt: '14:15', durationMinutes: 75, mode: 'focus', taskTitle: 'Ders notlarını düzenle' },
+      { id: 's-3', date: days[2].iso, completedAt: '11:00', durationMinutes: 50, mode: 'focus', taskTitle: 'Kitap okuma' },
+      { id: 's-4', date: days[3].iso, completedAt: '16:40', durationMinutes: 100, mode: 'focus', taskTitle: 'Proje hazırlığı' },
+      { id: 's-5', date: days[4].iso, completedAt: '13:20', durationMinutes: 75, mode: 'focus', taskTitle: 'Makale özeti çıkar' },
+      { id: 's-6', date: days[5].iso, completedAt: '15:10', durationMinutes: 50, mode: 'focus', taskTitle: 'Haftalık planlama' },
+      { id: 's-7', date: days[6].iso, completedAt: '09:45', durationMinutes: 25, mode: 'focus', taskTitle: 'Haftalık sunum taslağını tamamla' },
     ],
     ambient: {
       rain: { enabled: false, volume: 0.45 },
@@ -85,9 +85,17 @@ export function createInitialState() {
 export function loadAppState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return createInitialState();
-    const parsed = JSON.parse(raw);
     const fallback = createInitialState();
+    if (!raw) {
+      // Preserve theme choice if user previously used v1
+      const legacy = localStorage.getItem('odak_odasi_v1');
+      if (legacy) {
+        const lp = JSON.parse(legacy);
+        if (lp?.settings?.theme) fallback.settings.theme = lp.settings.theme;
+      }
+      return fallback;
+    }
+    const parsed = JSON.parse(raw);
     return {
       settings: { ...fallback.settings, ...(parsed.settings || {}) },
       activeTaskId: parsed.activeTaskId ?? null,

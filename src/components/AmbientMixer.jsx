@@ -5,37 +5,37 @@ import { ambientEngine } from '../utils/ambientEngine';
 const CHANNELS = [
   {
     id: 'rain',
-    label: 'Hafif Yağmur',
-    sub: 'Pembe gürültü yağışı',
+    label: 'Yağmur',
+    sub: 'Hafif yağmur sesi',
     icon: CloudRain,
   },
   {
     id: 'brown',
-    label: 'Kahverengi Ses',
-    sub: 'Derin odak bası (1/f²)',
+    label: 'Derin Uğultu',
+    sub: 'Yumuşak odak sesi',
     icon: Waves,
   },
   {
     id: 'room',
-    label: 'Sıcak Oda Tonu',
-    sub: 'Yumuşak armonik fon',
+    label: 'Sıcak Oda',
+    sub: 'Sakin arka plan tonu',
     icon: Radio,
   },
 ];
 
 export default function AmbientMixer({ ambient, muted, onToggleChannel, onVolumeChange, onToggleMute }) {
-  const [bars, setBars] = useState(() => new Array(16).fill(0.12));
+  const [bars, setBars] = useState(() => new Array(12).fill(0.18));
   const activeCount = Object.values(ambient).filter((c) => c.enabled).length;
   const isPlaying = !muted && activeCount > 0;
 
   useEffect(() => {
     if (!isPlaying) {
-      setBars(new Array(16).fill(0.12));
+      setBars(new Array(12).fill(0.18));
       return;
     }
     let rafId;
     const tick = () => {
-      setBars(ambientEngine.getVisualizerBars(16));
+      setBars(ambientEngine.getVisualizerBars(12));
       rafId = requestAnimationFrame(tick);
     };
     rafId = requestAnimationFrame(tick);
@@ -44,49 +44,49 @@ export default function AmbientMixer({ ambient, muted, onToggleChannel, onVolume
 
   return (
     <section
-      aria-label="Ortam sesi mikseri"
+      aria-label="Arka plan sesleri"
       className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-6 transition-colors duration-200"
     >
       <div className="flex items-center justify-between gap-3">
         <div>
           <h2 className="text-sm font-semibold tracking-tight text-[var(--ink)]">
-            Akustik Ortam Mikseri
+            Arka Plan Sesleri
           </h2>
           <p className="text-xs text-[var(--muted)] mt-0.5">
-            Tarayıcıda anlık üretilen çevrimdışı Web Audio ses katmanları
+            İnternet gerekmeden çalışan sakin çalışma sesleri
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
-          {/* Live acoustic level meter */}
-          <div
-            aria-hidden="true"
-            className="hidden sm:flex h-7 items-end gap-[3px] rounded-lg bg-[var(--ground)] px-2.5 py-1.5 border border-[var(--line)]"
-          >
-            {bars.map((v, i) => (
-              <span
-                key={i}
-                className="w-[3px] rounded-full transition-[height] duration-75"
-                style={{
-                  height: `${Math.max(18, Math.round(v * 100))}%`,
-                  backgroundColor: isPlaying ? 'var(--signal)' : 'var(--line)',
-                }}
-              />
-            ))}
-          </div>
+        <div className="flex items-center gap-2.5">
+          {isPlaying && (
+            <div
+              aria-hidden="true"
+              className="hidden sm:flex h-8 items-end gap-[3px] rounded-lg bg-[var(--ground)] px-2.5 py-1.5 border border-[var(--line)]"
+            >
+              {bars.map((v, i) => (
+                <span
+                  key={i}
+                  className="w-[3px] rounded-full transition-[height] duration-75"
+                  style={{
+                    height: `${Math.max(20, Math.round(v * 100))}%`,
+                    backgroundColor: 'var(--signal)',
+                  }}
+                />
+              ))}
+            </div>
+          )}
 
           <button
             type="button"
             onClick={onToggleMute}
-            aria-label={muted ? 'Ortam sesini aç' : 'Ortam sesini sessize al'}
-            className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-all duration-150 cursor-pointer active:translate-y-[1px] ${
+            className={`btn-tactile flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium cursor-pointer ${
               muted
                 ? 'border-[var(--signal)] bg-[var(--signal-soft)] text-[var(--signal)]'
-                : 'border-[var(--line)] bg-[var(--ground)] text-[var(--muted)] hover:text-[var(--ink)]'
+                : 'border-[var(--line)] bg-[var(--ground)] text-[var(--ink)]'
             }`}
           >
             {muted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
-            <span>{muted ? 'Sessiz' : activeCount > 0 ? `${activeCount} Aktif` : 'Kapalı'}</span>
+            <span>{muted ? 'Sessiz' : activeCount > 0 ? `${activeCount} Açık` : 'Kapalı'}</span>
           </button>
         </div>
       </div>
@@ -120,15 +120,15 @@ export default function AmbientMixer({ ambient, muted, onToggleChannel, onVolume
                   type="button"
                   role="switch"
                   aria-checked={state.enabled}
-                  aria-label={`${ch.label} kanalını aç veya kapat`}
+                  aria-label={`${ch.label} sesini aç veya kapat`}
                   onClick={() => onToggleChannel(ch.id)}
-                  className={`relative h-5 w-9 shrink-0 rounded-full transition-colors cursor-pointer ${
-                    state.enabled ? 'bg-[var(--signal)]' : 'bg-[var(--well)]'
+                  className={`relative h-6 w-11 shrink-0 rounded-full transition-colors cursor-pointer ${
+                    state.enabled ? 'bg-[var(--signal)]' : 'bg-[var(--well)] hover:bg-[var(--well-hover)]'
                   }`}
                 >
                   <span
-                    className={`block h-3.5 w-3.5 rounded-full bg-white shadow-xs transition-transform ${
-                      state.enabled ? 'translate-x-4.5' : 'translate-x-1'
+                    className={`block h-4.5 w-4.5 rounded-full bg-white shadow-xs transition-transform ${
+                      state.enabled ? 'translate-x-5.5' : 'translate-x-1'
                     }`}
                   />
                 </button>
@@ -145,7 +145,7 @@ export default function AmbientMixer({ ambient, muted, onToggleChannel, onVolume
                 <div className="text-[11px] text-[var(--muted)] truncate mt-0.5">{ch.sub}</div>
               </button>
 
-              <div className="mt-3.5 flex items-center gap-2.5">
+              <div className="mt-3 flex items-center gap-2.5">
                 <input
                   type="range"
                   min="0.05"

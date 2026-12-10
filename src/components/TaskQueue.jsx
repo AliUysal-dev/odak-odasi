@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Plus, Check, Trash2, Target } from 'lucide-react';
+import { Plus, Minus, Check, Trash2, Target } from 'lucide-react';
 import { TAG_OPTIONS } from '../utils/storage';
 
 export default function TaskQueue({
@@ -34,13 +34,13 @@ export default function TaskQueue({
 
   return (
     <section
-      aria-label="Görev kuyruğu"
+      aria-label="Yapılacaklar"
       className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-6 transition-colors duration-200"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 className="text-sm font-semibold tracking-tight text-[var(--ink)]">
-            Görev Kuyruğu
+            Yapılacaklar
           </h2>
           <p className="text-xs text-[var(--muted)] mt-0.5">
             {activeCount} aktif · {doneCount} tamamlandı
@@ -57,10 +57,10 @@ export default function TaskQueue({
               key={f.id}
               type="button"
               onClick={() => setFilter(f.id)}
-              className={`rounded-md px-2.5 py-1 font-medium transition-colors cursor-pointer ${
+              className={`tab-tactile rounded-md px-2.5 py-1 font-medium cursor-pointer ${
                 filter === f.id
                   ? 'bg-[var(--surface)] text-[var(--ink)] shadow-xs'
-                  : 'text-[var(--muted)] hover:text-[var(--ink)]'
+                  : 'text-[var(--muted)] hover:bg-[var(--surface)]/70 hover:text-[var(--ink)]'
               }`}
             >
               {f.label}
@@ -76,16 +76,15 @@ export default function TaskQueue({
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder="Yeni odak görevi yazın..."
+            placeholder="Ne üzerinde çalışacaksınız?"
             maxLength={90}
-            aria-label="Yeni görev başlığı"
+            aria-label="Yeni görev"
             className="flex-1 rounded-xl border border-[var(--line)] bg-[var(--ground)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--muted)] transition-colors focus:border-[var(--ink)]"
           />
           <button
             type="submit"
             disabled={!title.trim()}
-            aria-label="Görevi ekle"
-            className="flex items-center justify-center gap-1.5 rounded-xl bg-[var(--ink)] px-4 py-2.5 text-xs font-semibold text-[var(--surface)] transition-all duration-150 hover:opacity-90 active:translate-y-[1px] disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
+            className="btn-primary flex items-center justify-center gap-1.5 rounded-xl bg-[var(--ink)] px-4 py-2.5 text-xs font-semibold text-[var(--surface)] disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
           >
             <Plus className="h-4 w-4" />
             <span>Ekle</span>
@@ -99,7 +98,7 @@ export default function TaskQueue({
                 key={t}
                 type="button"
                 onClick={() => setTag(t)}
-                className={`rounded-md px-2 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
+                className={`tab-tactile rounded-md px-2.5 py-1 text-[11px] font-medium cursor-pointer ${
                   tag === t
                     ? 'bg-[var(--signal-soft)] text-[var(--signal)] border border-[var(--signal)]'
                     : 'bg-[var(--well)] text-[var(--muted)] border border-transparent hover:text-[var(--ink)]'
@@ -110,21 +109,31 @@ export default function TaskQueue({
             ))}
           </div>
 
-          <label className="flex items-center gap-1.5 text-[11px] text-[var(--muted)]">
+          {/* Custom tactile Braun stepper instead of raw native select */}
+          <div className="flex items-center gap-1.5 text-[11px] text-[var(--muted)]">
             <span>Hedef oturum:</span>
-            <select
-              value={est}
-              onChange={(e) => setEst(Number(e.target.value))}
-              aria-label="Tahmini Pomodoro sayısı"
-              className="font-mono-num rounded-md border border-[var(--line)] bg-[var(--ground)] px-2 py-1 text-xs text-[var(--ink)]"
-            >
-              {[1, 2, 3, 4, 5, 6, 8].map((n) => (
-                <option key={n} value={n}>
-                  {n}
-                </option>
-              ))}
-            </select>
-          </label>
+            <div className="inline-flex items-center rounded-lg border border-[var(--line)] bg-[var(--ground)] p-0.5">
+              <button
+                type="button"
+                aria-label="Hedef oturumu azalt"
+                onClick={() => setEst((v) => Math.max(1, v - 1))}
+                className="flex h-6 w-6 items-center justify-center rounded-md text-[var(--ink)] hover:bg-[var(--well)] cursor-pointer"
+              >
+                <Minus className="h-3 w-3" />
+              </button>
+              <span className="font-mono-num w-6 text-center text-xs font-semibold text-[var(--ink)]">
+                {est}
+              </span>
+              <button
+                type="button"
+                aria-label="Hedef oturumu artır"
+                onClick={() => setEst((v) => Math.min(8, v + 1))}
+                className="flex h-6 w-6 items-center justify-center rounded-md text-[var(--ink)] hover:bg-[var(--well)] cursor-pointer"
+              >
+                <Plus className="h-3 w-3" />
+              </button>
+            </div>
+          </div>
         </div>
       </form>
 
@@ -132,7 +141,7 @@ export default function TaskQueue({
       <ul className="mt-4 space-y-2 max-h-[300px] overflow-y-auto pr-0.5">
         {filtered.length === 0 ? (
           <li className="rounded-xl border border-dashed border-[var(--line)] py-7 text-center text-xs text-[var(--muted)]">
-            Bu görünümde görev bulunmuyor.
+            Bu listede görev yok.
           </li>
         ) : (
           filtered.map((task) => {
@@ -149,20 +158,20 @@ export default function TaskQueue({
                 <button
                   type="button"
                   onClick={() => onToggleDone(task.id)}
-                  aria-label={task.done ? 'Görevi tekrar aç' : 'Görevi tamamla'}
-                  className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors cursor-pointer ${
+                  aria-label={task.done ? `${task.title} görevini tekrar aç` : `${task.title} görevini tamamla`}
+                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-all cursor-pointer ${
                     task.done
                       ? 'border-[var(--calm)] bg-[var(--calm)] text-white'
-                      : 'border-[var(--muted)] bg-[var(--surface)] hover:border-[var(--ink)]'
+                      : 'border-[var(--muted)] bg-[var(--surface)] hover:border-[var(--ink)] hover:bg-[var(--well)]'
                   }`}
                 >
-                  {task.done && <Check className="h-3.5 w-3.5" />}
+                  {task.done && <Check className="h-4 w-4" />}
                 </button>
 
                 <button
                   type="button"
                   onClick={() => onSelectActive(task.id)}
-                  className="flex-1 text-left cursor-pointer min-w-0"
+                  className="flex-1 text-left cursor-pointer min-w-0 pt-0.5"
                 >
                   <div
                     className={`text-sm font-medium leading-snug ${
@@ -180,7 +189,7 @@ export default function TaskQueue({
                     </span>
                     {isActive && !task.done && (
                       <span className="inline-flex items-center gap-1 font-semibold text-[var(--signal)]">
-                        <Target className="h-3 w-3" /> Kadran görevi
+                        <Target className="h-3 w-3" /> Seçili görev
                       </span>
                     )}
                   </div>
@@ -189,8 +198,8 @@ export default function TaskQueue({
                 <button
                   type="button"
                   onClick={() => onDeleteTask(task.id)}
-                  aria-label="Görevi sil"
-                  className="rounded-lg p-1.5 text-[var(--muted)] opacity-70 transition-colors hover:bg-[var(--surface)] hover:text-[var(--signal)] hover:opacity-100 cursor-pointer"
+                  aria-label={`${task.title} görevini sil`}
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[var(--muted)] opacity-75 transition-colors hover:bg-[var(--surface)] hover:text-[var(--signal)] hover:opacity-100 cursor-pointer"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>

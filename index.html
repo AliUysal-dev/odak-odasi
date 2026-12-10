@@ -3,28 +3,47 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>OdakOdası — Minimalist Derin Çalışma ve Pomodoro Masası</title>
+    <title>OdakOdası — Minimalist Çalışma ve Pomodoro Masası</title>
     <meta
       name="description"
-      content="Taktil dairesel Pomodoro zamanlayıcı, çevrimdışı Web Audio ortam sesi mikseri, görev kuyruğu ve LocalStorage tabanlı 7 günlük odak analizi."
+      content="Sakin çalışma masası: dairesel Pomodoro zamanlayıcı, yağmur ve arka plan sesleri, günlük görev listesi ve 7 günlük odak özeti."
     />
-    <meta property="og:title" content="OdakOdası — Minimalist Derin Çalışma Masası" />
+    <link rel="canonical" href="https://odak-odasi.vercel.app/" />
+    <meta property="og:title" content="OdakOdası — Minimalist Çalışma ve Pomodoro Masası" />
     <meta
       property="og:description"
-      content="Dikkat dağıtmayan derin çalışma enstrümanı: hassas zamanlayıcı, prosedürel ortam sesi mikseri ve günlük odak takibi."
+      content="Dairesel zamanlayıcı, sakin arka plan sesleri, görev listesi ve 7 günlük odak takibi tek ekranda."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://odak-odasi.vercel.app/" />
+    <meta property="og:image" content="https://odak-odasi.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="OdakOdası — Minimalist Çalışma ve Pomodoro Masası" />
+    <meta
+      name="twitter:description"
+      content="Sakin çalışma masası: dairesel Pomodoro zamanlayıcı, arka plan sesleri, günlük görevler ve 7 günlük odak özeti."
+    />
+    <meta name="twitter:image" content="https://odak-odasi.vercel.app/og-image.png" />
     <meta name="theme-color" content="#F4F1EA" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "OdakOdası",
+        "url": "https://odak-odasi.vercel.app/",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "tr",
+        "description": "Sakin çalışma masası: dairesel Pomodoro zamanlayıcı, arka plan sesleri, günlük görev listesi ve 7 günlük odak takibi."
+      }
+    </script>
     <script>
       try {
-        const raw = localStorage.getItem('odak_odasi_v1');
+        const raw = localStorage.getItem('odak_odasi_v2') || localStorage.getItem('odak_odasi_v1');
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed?.settings?.theme === 'dark') {
@@ -35,7 +54,21 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <header style="padding:18px 24px;border-bottom:1px solid #DDD8CE;background:#FFFFFF;">
+        <h1 style="margin:0;font-size:18px;font-family:system-ui,sans-serif;color:#161614;">OdakOdası</h1>
+      </header>
+      <main id="main-content" style="max-width:1160px;margin:28px auto;padding:0 24px;font-family:system-ui,sans-serif;color:#161614;">
+        <section>
+          <p style="font-size:48px;font-weight:700;margin:0;">25:00</p>
+          <p style="color:#66645E;margin-top:8px;">
+            OdakOdası; dikkat dağıtmadan çalışmanız için tasarlanmış sade Pomodoro zamanlayıcısı,
+            yağmur ve sıcak oda gibi arka plan sesleri, günlük görev listesi ve haftalık odak özetini tek masada bir araya getirir.
+            Tüm görevleriniz ve günlük çalışma kayıtlarınız yalnızca kendi cihazınızda saklanır.
+          </p>
+        </section>
+      </main>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

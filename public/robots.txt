@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://odak-odasi.vercel.app/sitemap.xml

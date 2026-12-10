@@ -21,7 +21,6 @@ export default function FocusStats({ sessions, dailyGoalMinutes }) {
 
   const maxDayMins = Math.max(dailyGoalMinutes, ...dailyTotals.map((d) => d.mins), 50);
 
-  // Consecutive active day streak
   let streak = 0;
   for (let i = dailyTotals.length - 1; i >= 0; i--) {
     if (dailyTotals[i].mins > 0) streak++;
@@ -32,13 +31,13 @@ export default function FocusStats({ sessions, dailyGoalMinutes }) {
 
   return (
     <section
-      aria-label="Odak istatistikleri"
+      aria-label="Haftalık odak özeti"
       className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-6 transition-colors duration-200"
     >
       <div className="flex items-center justify-between gap-2">
         <div>
           <h2 className="text-sm font-semibold tracking-tight text-[var(--ink)]">
-            7 Günlük Odak Özeti
+            Haftalık Odak Özeti
           </h2>
           <p className="text-xs text-[var(--muted)] mt-0.5">
             Günlük hedef: <span className="font-mono-num font-medium">{dailyGoalMinutes} dk</span>
@@ -48,14 +47,14 @@ export default function FocusStats({ sessions, dailyGoalMinutes }) {
         <button
           type="button"
           onClick={() => exportSessionsToCSV(sessions)}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--line)] bg-[var(--ground)] px-2.5 py-1.5 text-xs font-medium text-[var(--ink)] transition-all duration-150 hover:border-[var(--ink)] active:translate-y-[1px] cursor-pointer"
+          className="btn-tactile inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--line)] bg-[var(--ground)] px-2.5 text-xs font-medium text-[var(--ink)] cursor-pointer"
         >
           <Download className="h-3.5 w-3.5" />
           <span>CSV</span>
         </button>
       </div>
 
-      {/* 3 compact stat tiles powered by React Bits CountUp */}
+      {/* 3 stat tiles powered by React Bits CountUp */}
       <div className="mt-4 grid grid-cols-3 gap-2.5">
         <div className="rounded-xl border border-[var(--line)] bg-[var(--ground)] p-3">
           <div className="text-[11px] font-medium text-[var(--muted)]">Bugün</div>
@@ -79,10 +78,10 @@ export default function FocusStats({ sessions, dailyGoalMinutes }) {
         </div>
       </div>
 
-      {/* 7-day SVG bar chart */}
+      {/* 7-day bar chart */}
       <div className="mt-5">
         <div className="mb-2 flex items-center justify-between text-[11px] text-[var(--muted)]">
-          <span>Son 7 gün dağılımı</span>
+          <span>Son 7 gün</span>
           <span className="font-mono-num font-medium text-[var(--ink)]">
             {hoveredIdx !== null
               ? `${dailyTotals[hoveredIdx].label}: ${dailyTotals[hoveredIdx].mins} dk`
@@ -90,7 +89,7 @@ export default function FocusStats({ sessions, dailyGoalMinutes }) {
           </span>
         </div>
 
-        <div className="grid grid-cols-7 gap-2 items-end h-[96px] rounded-xl bg-[var(--ground)] border border-[var(--line)] px-3 pt-4 pb-2">
+        <div className="grid grid-cols-7 gap-2 items-end h-[94px] rounded-xl bg-[var(--ground)] border border-[var(--line)] px-3 pt-4 pb-2">
           {dailyTotals.map((d, idx) => {
             const hPct = Math.max(8, Math.round((d.mins / maxDayMins) * 100));
             const isGoalMet = d.mins >= dailyGoalMinutes;
@@ -111,7 +110,7 @@ export default function FocusStats({ sessions, dailyGoalMinutes }) {
                         : isGoalMet
                           ? 'var(--calm)'
                           : 'var(--ink)',
-                      opacity: hoveredIdx === null || hoveredIdx === idx ? (d.mins === 0 ? 0.2 : 0.9) : 0.4,
+                      opacity: hoveredIdx === null || hoveredIdx === idx ? (d.mins === 0 ? 0.2 : 0.92) : 0.4,
                     }}
                   />
                 </div>
@@ -128,10 +127,10 @@ export default function FocusStats({ sessions, dailyGoalMinutes }) {
         </div>
       </div>
 
-      {/* Compact recent session history */}
+      {/* Recent sessions */}
       <div className="mt-4 pt-3.5 border-t border-[var(--line)]">
         <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)] mb-2">
-          Son Kayıtlar
+          Son Çalışmalar
         </div>
         <ul className="space-y-1.5">
           {recentLogs.map((s) => (

@@ -27,7 +27,6 @@ export default function FocusDial({
   const accentColor = isFocus ? 'var(--signal)' : 'var(--calm)';
   const accentSoft = isFocus ? 'var(--signal-soft)' : 'var(--calm-soft)';
 
-  // SVG Dial geometry
   const size = 276;
   const cx = size / 2;
   const cy = size / 2;
@@ -67,10 +66,10 @@ export default function FocusDial({
               role="tab"
               aria-selected={selected}
               onClick={() => onSelectMode(m.id)}
-              className={`flex items-center justify-center gap-2 rounded-[9px] px-3 py-2 text-xs sm:text-sm font-medium transition-all duration-150 cursor-pointer active:translate-y-[1px] ${
+              className={`tab-tactile flex items-center justify-center gap-2 rounded-[9px] px-3 py-2 text-xs sm:text-sm font-medium cursor-pointer ${
                 selected
-                  ? 'bg-[var(--surface)] text-[var(--ink)] shadow-xs'
-                  : 'text-[var(--muted)] hover:text-[var(--ink)]'
+                  ? 'bg-[var(--surface)] text-[var(--ink)] shadow-xs hover:bg-[var(--ground)]'
+                  : 'text-[var(--muted)] hover:bg-[var(--surface)]/70 hover:text-[var(--ink)]'
               }`}
             >
               <span>{m.label}</span>
@@ -82,7 +81,7 @@ export default function FocusDial({
         })}
       </div>
 
-      {/* Braun-inspired 60-tick Precision Dial */}
+      {/* 60-tick Precision Dial */}
       <div className="mt-5 mb-5 flex flex-col items-center">
         <div className="relative flex items-center justify-center">
           <svg
@@ -92,7 +91,6 @@ export default function FocusDial({
             className="w-[248px] h-[248px] sm:w-[276px] sm:h-[276px] select-none"
             aria-hidden="true"
           >
-            {/* 60 mechanical tick marks */}
             {ticks.map((t, idx) => (
               <line
                 key={idx}
@@ -103,11 +101,10 @@ export default function FocusDial({
                 stroke={t.passed ? accentColor : 'var(--line)'}
                 strokeWidth={t.isMajor ? 2 : 1.2}
                 strokeLinecap="round"
-                opacity={t.passed ? 0.9 : t.isMajor ? 1 : 0.7}
+                opacity={t.passed ? 0.92 : t.isMajor ? 1 : 0.72}
               />
             ))}
 
-            {/* Base subtle track */}
             <circle
               cx={cx}
               cy={cy}
@@ -117,7 +114,6 @@ export default function FocusDial({
               strokeWidth="6"
             />
 
-            {/* Smooth progress arc */}
             <circle
               cx={cx}
               cy={cy}
@@ -133,14 +129,13 @@ export default function FocusDial({
             />
           </svg>
 
-          {/* Center precision readout */}
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
             <span
               className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wider"
               style={{ backgroundColor: accentSoft, color: accentColor }}
             >
               <span
-                className={`h-1.5 w-1.5 rounded-full ${isRunning ? 'animate-pulse' : ''}`}
+                className="h-1.5 w-1.5 rounded-full status-breathe"
                 style={{ backgroundColor: accentColor }}
               />
               {isRunning
@@ -170,7 +165,7 @@ export default function FocusDial({
         <div className="mt-3 flex items-center gap-2 rounded-xl border border-[var(--line)] bg-[var(--ground)] px-3.5 py-2 max-w-full">
           <Target className="h-3.5 w-3.5 shrink-0" style={{ color: accentColor }} />
           <span className="truncate text-xs sm:text-sm font-medium text-[var(--ink)]">
-            {activeTask ? activeTask.title : 'Serbest odak oturumu (sağdan görev seçebilirsiniz)'}
+            {activeTask ? activeTask.title : 'Serbest çalışma (sağdan bir görev seçebilirsiniz)'}
           </span>
           {activeTask && (
             <span className="font-mono-num shrink-0 rounded-md bg-[var(--well)] px-1.5 py-0.5 text-[11px] text-[var(--muted)]">
@@ -180,14 +175,14 @@ export default function FocusDial({
         </div>
       </div>
 
-      {/* Tactile hardware-inspired controls */}
+      {/* Tactile primary controls */}
       <div className="flex items-center justify-center gap-3">
         <button
           type="button"
           onClick={onReset}
-          aria-label="Zamanlayıcıyı sıfırla"
+          aria-label="Sıfırla"
           title="Sıfırla (R)"
-          className="flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--line)] bg-[var(--surface)] text-[var(--muted)] transition-all duration-150 hover:border-[var(--ink)] hover:text-[var(--ink)] active:translate-y-[1px] cursor-pointer"
+          className="btn-tactile flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--line)] bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer"
         >
           <RotateCcw className="h-4.5 w-4.5" />
         </button>
@@ -195,11 +190,13 @@ export default function FocusDial({
         <button
           type="button"
           onClick={onToggleRun}
-          className="flex h-12 min-w-[152px] items-center justify-center gap-2 rounded-xl px-7 text-sm font-semibold whitespace-nowrap text-white transition-all duration-150 active:translate-y-[1px] cursor-pointer shadow-xs"
-          style={{
-            backgroundColor: isRunning ? 'var(--ink)' : accentColor,
-            color: isRunning ? 'var(--surface)' : '#FFFFFF',
-          }}
+          className={`btn-primary flex h-12 min-w-[156px] items-center justify-center gap-2 rounded-xl px-7 text-sm font-semibold whitespace-nowrap cursor-pointer ${
+            isRunning
+              ? 'bg-[var(--ink)] text-[var(--surface)] hover:bg-[var(--muted)]'
+              : isFocus
+                ? 'bg-[var(--signal)] text-white hover:bg-[var(--signal-hover)]'
+                : 'bg-[var(--calm)] text-white hover:bg-[var(--calm-hover)]'
+          }`}
         >
           {isRunning ? <Pause className="h-4 w-4 shrink-0" /> : <Play className="h-4 w-4 shrink-0 fill-current" />}
           <span>{isRunning ? 'Duraklat' : 'Başlat'}</span>
@@ -208,18 +205,18 @@ export default function FocusDial({
         <button
           type="button"
           onClick={onSkip}
-          aria-label="Mevcut oturumu tamamla ve sonraki aşamaya geç"
+          aria-label="Sonraki aşamaya geç"
           title="Oturumu tamamla / Geç"
-          className="flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--line)] bg-[var(--surface)] text-[var(--muted)] transition-all duration-150 hover:border-[var(--ink)] hover:text-[var(--ink)] active:translate-y-[1px] cursor-pointer"
+          className="btn-tactile flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--line)] bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer"
         >
           <SkipForward className="h-4.5 w-4.5" />
         </button>
       </div>
 
-      {/* Quiet keyboard legend */}
-      <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-[var(--muted)]">
+      {/* Keyboard hints: desktop only (never clutters touch phones) */}
+      <div className="mt-5 hidden md:flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-[var(--muted)]">
         <span>
-          <kbd className="font-mono-num rounded bg-[var(--well)] px-1.5 py-0.5 text-[10px] text-[var(--ink)]">Space</kbd> Başlat/Duraklat
+          <kbd className="font-mono-num rounded bg-[var(--well)] px-1.5 py-0.5 text-[10px] text-[var(--ink)]">Space</kbd> Başlat / Duraklat
         </span>
         <span>
           <kbd className="font-mono-num rounded bg-[var(--well)] px-1.5 py-0.5 text-[10px] text-[var(--ink)]">R</kbd> Sıfırla
@@ -228,7 +225,7 @@ export default function FocusDial({
           <kbd className="font-mono-num rounded bg-[var(--well)] px-1.5 py-0.5 text-[10px] text-[var(--ink)]">M</kbd> Sesi Kıs
         </span>
         <span>
-          <kbd className="font-mono-num rounded bg-[var(--well)] px-1.5 py-0.5 text-[10px] text-[var(--ink)]">D</kbd> Masa Teması
+          <kbd className="font-mono-num rounded bg-[var(--well)] px-1.5 py-0.5 text-[10px] text-[var(--ink)]">D</kbd> Tema
         </span>
       </div>
     </SpotlightCard>

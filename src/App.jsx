@@ -33,21 +33,18 @@ export default function App() {
   const totalSeconds = getModeSeconds(mode, state.settings);
   const activeTask = state.tasks.find((t) => t.id === state.activeTaskId && !t.done) || null;
 
-  // Persist to LocalStorage whenever state changes
   useEffect(() => {
     saveAppState(state);
     document.documentElement.classList.toggle('dark', state.settings.theme === 'dark');
   }, [state]);
 
-  // Sync Web Audio ambient mixer
   useEffect(() => {
     ambientEngine.syncChannels(state.ambient, muted);
   }, [state.ambient, muted]);
 
-  // Dynamic browser tab title while running
   useEffect(() => {
     if (!isRunning) {
-      document.title = 'OdakOdası — Minimalist Derin Çalışma Masası';
+      document.title = 'OdakOdası — Minimalist Çalışma ve Pomodoro Masası';
       return;
     }
     const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
@@ -105,17 +102,16 @@ export default function App() {
       setSecondsLeft(getModeSeconds(nextMode, state.settings));
       showToast(
         nextMode === 'longBreak'
-          ? `${durationMinutes} dk odak kaydedildi — uzun mola zamanı.`
-          : `${durationMinutes} dk odak kaydedildi — kısa mola hazır.`
+          ? `${durationMinutes} dk kaydedildi — uzun mola zamanı.`
+          : `${durationMinutes} dk kaydedildi — kısa mola hazır.`
       );
     } else {
       setMode('focus');
       setSecondsLeft(getModeSeconds('focus', state.settings));
-      showToast('Mola tamamlandı — yeni odak oturumuna hazırsınız.');
+      showToast('Mola bitti — yeni odak oturumuna hazırsınız.');
     }
   }, [mode, state.settings, focusCycleCount, showToast]);
 
-  // Accurate 1-second countdown interval
   useEffect(() => {
     if (!isRunning) return;
     const id = window.setInterval(() => {
@@ -155,7 +151,6 @@ export default function App() {
     }));
   }, []);
 
-  // Global keyboard shortcuts (disabled while typing inside inputs or modal)
   useEffect(() => {
     const onKeyDown = (e) => {
       if (settingsOpen) return;
@@ -243,7 +238,7 @@ export default function App() {
     setState((prev) => ({ ...prev, settings: nextSettings }));
     setIsRunning(false);
     setSecondsLeft(getModeSeconds(mode, nextSettings));
-    showToast('Masa ayarları kaydedildi.');
+    showToast('Ayarlar kaydedildi.');
   };
 
   const handleResetAll = () => {
@@ -252,7 +247,7 @@ export default function App() {
     setMode('focus');
     setIsRunning(false);
     setSecondsLeft(fresh.settings.focusMinutes * 60);
-    showToast('Örnek çalışma verileri sıfırlandı.');
+    showToast('Örnek veriler sıfırlandı.');
   };
 
   const todayLabel = new Intl.DateTimeFormat('tr-TR', {
@@ -263,8 +258,13 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col">
+      {/* First keyboard stop: skip link */}
+      <a href="#main-content" className="skip-link">
+        İçeriğe atla
+      </a>
+
       {/* Top instrument bar */}
-      <header className="border-b border-[var(--line)] bg-[var(--surface)]/85 backdrop-blur-md sticky top-0 z-30">
+      <header className="border-b border-[var(--line)] bg-[var(--surface)]/90 backdrop-blur-md sticky top-0 z-30">
         <div className="mx-auto flex max-w-[1220px] items-center justify-between px-4 sm:px-6 lg:px-8 h-16">
           <div className="flex items-center gap-3">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--ink)] text-[var(--surface)]">
@@ -286,25 +286,25 @@ export default function App() {
             <button
               type="button"
               onClick={() => setZenMode((z) => !z)}
-              aria-label={zenMode ? 'Tam çalışma masasına dön' : 'Sade odak görünümüne geç'}
-              className={`hidden sm:inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium transition-all duration-150 cursor-pointer active:translate-y-[1px] ${
+              title={zenMode ? 'Tam Masa' : 'Zen Modu'}
+              className={`btn-tactile inline-flex h-9 items-center gap-1.5 rounded-xl border px-2.5 sm:px-3 text-xs font-medium cursor-pointer ${
                 zenMode
-                  ? 'border-[var(--ink)] bg-[var(--ink)] text-[var(--surface)]'
-                  : 'border-[var(--line)] bg-[var(--ground)] text-[var(--ink)] hover:border-[var(--ink)]'
+                  ? 'border-[var(--ink)] bg-[var(--ink)] text-[var(--surface)] hover:bg-[var(--muted)]'
+                  : 'border-[var(--line)] bg-[var(--ground)] text-[var(--ink)]'
               }`}
             >
               {zenMode ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
-              <span>{zenMode ? 'Tam Masa' : 'Zen Modu'}</span>
+              <span className="sr-only sm:not-sr-only">{zenMode ? 'Tam Masa' : 'Zen Modu'}</span>
             </button>
 
             <button
               type="button"
               onClick={() => setSettingsOpen(true)}
-              aria-label="Zamanlayıcı ve hedef ayarları"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--line)] bg-[var(--ground)] px-3 py-2 text-xs font-medium text-[var(--ink)] transition-all duration-150 hover:border-[var(--ink)] active:translate-y-[1px] cursor-pointer"
+              title="Ayarlar"
+              className="btn-tactile inline-flex h-9 items-center gap-1.5 rounded-xl border border-[var(--line)] bg-[var(--ground)] px-2.5 sm:px-3 text-xs font-medium text-[var(--ink)] cursor-pointer"
             >
               <SlidersHorizontal className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Ayarlar</span>
+              <span className="sr-only sm:not-sr-only">Ayarlar</span>
             </button>
 
             <button
@@ -312,7 +312,7 @@ export default function App() {
               onClick={handleToggleTheme}
               aria-label={state.settings.theme === 'dark' ? 'Açık masaya geç' : 'Gece masasına geç'}
               title="Tema değiştir (D)"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--line)] bg-[var(--ground)] text-[var(--ink)] transition-all duration-150 hover:border-[var(--ink)] active:translate-y-[1px] cursor-pointer"
+              className="btn-tactile flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--line)] bg-[var(--ground)] text-[var(--ink)] cursor-pointer"
             >
               {state.settings.theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
@@ -321,13 +321,12 @@ export default function App() {
       </header>
 
       {/* Main equal-edge workspace */}
-      <main className="mx-auto w-full max-w-[1220px] flex-1 px-4 sm:px-6 lg:px-8 py-5 desk-enter">
+      <main id="main-content" className="mx-auto w-full max-w-[1220px] flex-1 px-4 sm:px-6 lg:px-8 py-5 desk-enter">
         <div
           className={`grid gap-5 ${
             zenMode ? 'grid-cols-1 max-w-2xl mx-auto' : 'grid-cols-1 lg:grid-cols-12 items-start'
           }`}
         >
-          {/* Left 7 cols: Signature Dial + Ambient Sound Mixer */}
           <div className={`${zenMode ? 'space-y-5' : 'lg:col-span-7 space-y-5'}`}>
             <FocusDial
               mode={mode}
@@ -351,9 +350,8 @@ export default function App() {
             />
           </div>
 
-          {/* Right 5 cols: Task Queue + 7-Day Focus Insights */}
           {!zenMode && (
-            <div className="lg:col-span-5 space-y-6">
+            <div className="lg:col-span-5 space-y-5">
               <TaskQueue
                 tasks={state.tasks}
                 activeTaskId={state.activeTaskId}
@@ -372,15 +370,14 @@ export default function App() {
         </div>
       </main>
 
-      {/* Minimal quiet footer */}
+      {/* Clean human footer (zero dev jargon) */}
       <footer className="border-t border-[var(--line)] py-4">
         <div className="mx-auto flex max-w-[1220px] flex-wrap items-center justify-between gap-2 px-4 sm:px-6 lg:px-8 text-xs text-[var(--muted)]">
-          <span>OdakOdası · Verileriniz yalnızca tarayıcınızda (LocalStorage) saklanır.</span>
-          <span className="font-mono-num">React · Vite · Tailwind · Web Audio API</span>
+          <span>OdakOdası · Verileriniz yalnızca bu cihazda saklanır.</span>
+          <span>Sakin ve odaklı çalışma masası</span>
         </div>
       </footer>
 
-      {/* Toast notification */}
       {toast && (
         <div
           role="status"
