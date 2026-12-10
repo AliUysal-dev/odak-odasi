@@ -79,7 +79,7 @@ export default function AmbientMixer({ ambient, muted, onToggleChannel, onVolume
           <button
             type="button"
             onClick={onToggleMute}
-            className={`btn-tactile flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium cursor-pointer ${
+            className={`btn-tactile flex h-9 shrink-0 whitespace-nowrap items-center gap-1.5 rounded-lg border px-3 text-xs font-medium cursor-pointer ${
               muted
                 ? 'border-[var(--signal)] bg-[var(--signal-soft)] text-[var(--signal)]'
                 : 'border-[var(--line)] bg-[var(--ground)] text-[var(--ink)]'
@@ -122,7 +122,7 @@ export default function AmbientMixer({ ambient, muted, onToggleChannel, onVolume
                   aria-checked={state.enabled}
                   aria-label={`${ch.label} sesini aç veya kapat`}
                   onClick={() => onToggleChannel(ch.id)}
-                  className={`relative h-6 w-11 shrink-0 rounded-full transition-colors cursor-pointer ${
+                  className={`btn-tactile relative h-6 w-11 shrink-0 rounded-full transition-all cursor-pointer ${
                     state.enabled ? 'bg-[var(--signal)]' : 'bg-[var(--well)] hover:bg-[var(--well-hover)]'
                   }`}
                 >
